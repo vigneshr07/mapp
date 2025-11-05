@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Bell, Settings, ChevronDown, ChevronRight, Download, Info, ChevronLeft, Grid, ShoppingCart, Target, BarChart3, Tag, Layers, LayoutDashboard } from 'lucide-react';
+import { Search, Bell, Settings, ChevronDown, ChevronRight, Download, Info, ChevronLeft, Grid, ShoppingCart, Target, BarChart3, Tag, Layers, LayoutDashboard, Bot, Sparkles } from 'lucide-react';
 
 const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [expandedCore, setExpandedCore] = useState(true);
@@ -7,11 +7,14 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
 
   // Keep relevant sections expanded when navigating to their pages
   useEffect(() => {
-    if (currentPage === 'master-taxonomy' || currentPage === 'dcs-goals') {
+    if (currentPage === 'master-taxonomy' || currentPage === 'master-taxonomy-v2' || currentPage === 'master-taxonomy-v3' || currentPage === 'dcs-goals') {
       setExpandedCore(true);
     }
     if (currentPage === 'por') {
       setExpandedMirakl(true);
+    }
+    if (currentPage === 'powerbot' || currentPage === 'powerbot-chat' || currentPage === 'product-details') {
+      // PowerBot related pages
     }
   }, [currentPage]);
 
@@ -44,6 +47,39 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-2 py-4">
+        {/* PowerBot - Primary Action */}
+        {!isCollapsed && (
+          <button
+            onClick={() => navigateToPage('powerbot')}
+            className={`flex items-center justify-between w-full px-4 py-3.5 mb-6 rounded-xl transition-all ${
+              currentPage === 'powerbot' || currentPage === 'powerbot-chat' || currentPage === 'product-details'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-[1.02]' 
+                : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:shadow-lg hover:scale-[1.02]'
+            }`}
+          >
+            <div className="flex items-center space-x-3">
+              <Bot className="w-6 h-6" />
+              <div className="text-left">
+                <div className="font-semibold text-base">PowerBot</div>
+                <div className="text-xs text-blue-100">Ask me anything</div>
+              </div>
+            </div>
+            <Sparkles className="w-4 h-4" />
+          </button>
+        )}
+        {isCollapsed && (
+          <button
+            onClick={() => navigateToPage('powerbot')}
+            className={`flex items-center justify-center w-full px-3 py-3 rounded-xl mb-6 transition-all ${
+              currentPage === 'powerbot' || currentPage === 'powerbot-chat' || currentPage === 'product-details'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg' 
+                : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:shadow-lg'
+            }`}
+          >
+            <Bot className="w-6 h-6" />
+          </button>
+        )}
+
         {/* Dashboard Link */}
         {!isCollapsed && (
           <button
@@ -91,14 +127,23 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
               <button 
                 onClick={() => navigateToPage('master-taxonomy')}
                 className={`block w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
-                  currentPage === 'master-taxonomy' 
+                  currentPage === 'master-taxonomy' || currentPage === 'master-taxonomy-v2' || currentPage === 'master-taxonomy-v3'
                     ? 'bg-blue-600 text-white' 
                     : 'text-gray-300 hover:bg-zinc-800'
                 }`}
               >
                 Master Taxonomy
               </button>
-              <a href="#" className="block px-3 py-2 text-sm text-gray-300 hover:bg-zinc-800 rounded-lg transition-colors">All Products</a>
+              <button 
+                onClick={() => navigateToPage('all-products-core')}
+                className={`block w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
+                  currentPage === 'all-products-core' 
+                    ? 'bg-blue-600 text-white' 
+                    : 'text-gray-300 hover:bg-zinc-800'
+                }`}
+              >
+                All Products
+              </button>
               <button 
                 onClick={() => navigateToPage('dcs-goals')}
                 className={`block w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
@@ -132,7 +177,16 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
           </button>
           {expandedMirakl && !isCollapsed && (
             <div className="mt-1 space-y-0.5">
-              <a href="#" className="block px-3 py-2 text-sm text-gray-300 hover:bg-zinc-800 rounded-lg transition-colors">All Products</a>
+              <button 
+                onClick={() => navigateToPage('all-products-mirakl')}
+                className={`block w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
+                  currentPage === 'all-products-mirakl' 
+                    ? 'bg-blue-600 text-white' 
+                    : 'text-gray-300 hover:bg-zinc-800'
+                }`}
+              >
+                All Products
+              </button>
               <button 
                 onClick={() => navigateToPage('por')}
                 className={`block w-full text-left px-3 py-2 text-sm rounded-lg transition-colors ${
