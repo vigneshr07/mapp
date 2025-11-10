@@ -9,6 +9,7 @@ import ChatBot from './components/ChatBot';
 import ProductDetails from './components/ProductDetails';
 import AllProductsCORE from './components/AllProductsCORE';
 import AllProductsMIRAKL from './components/AllProductsMIRAKL';
+import CategoryInsights from './components/CategoryInsights';
 import Help from './components/Help';
 import './index.css';
 
@@ -39,6 +40,10 @@ function App() {
     return <MasterTaxonomy {...commonProps} />;
   }
 
+  if (currentPage === 'category-insights') {
+    return <CategoryInsights {...commonProps} />;
+  }
+
   if (currentPage === 'dcs-goals') {
     return <DCSGoals {...commonProps} />;
   }
@@ -65,7 +70,7 @@ function App() {
   }
 
   if (currentPage === 'help') {
-    return <Help />;
+    return <Help {...commonProps} />;
   }
 
   return <Dashboard {...commonProps} />;

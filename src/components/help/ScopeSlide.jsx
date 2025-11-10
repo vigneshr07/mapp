@@ -18,81 +18,81 @@ const ScopeSlide = ({ currentSlide }) => {
         </div>
 
         {/* Title */}
-        <h1 className="text-6xl font-bold text-gray-900 mb-24">Scope</h1>
+        <h1 className="text-6xl font-bold text-gray-900 mb-12">Scope</h1>
 
         {/* Scope sections */}
-        <div className="space-y-8">
+        <div className="space-y-6">
           {/* Core Features */}
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-2 gap-6">
             {/* PowerBot */}
-            <div className="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Bot className="w-7 h-7 text-blue-600" strokeWidth={1.5} />
+            <div className="p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="flex items-start gap-6">
+                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Bot className="w-9 h-9 text-blue-600" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">PowerBot</h3>
-                  <p className="text-gray-600">Intuitive NLP bot for natural language queries and commands</p>
+                  <h3 className="text-4xl font-semibold text-gray-900 mb-3">PowerBot</h3>
+                  <p className="text-lg text-gray-600">Intuitive NLP bot for natural language queries and commands</p>
                 </div>
               </div>
             </div>
 
             {/* Pricing Analysis */}
-            <div className="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <LineChart className="w-7 h-7 text-purple-600" strokeWidth={1.5} />
+            <div className="p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="flex items-start gap-6">
+                <div className="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <LineChart className="w-9 h-9 text-purple-600" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Pricing Engine</h3>
-                  <p className="text-gray-600">Advanced pricing analysis with built-in rules engine</p>
+                  <h3 className="text-4xl font-semibold text-gray-900 mb-3">Pricing Engine</h3>
+                  <p className="text-lg text-gray-600">Advanced pricing analysis with built-in rules engine</p>
                 </div>
               </div>
             </div>
 
             {/* Reporting */}
-            <div className="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <BarChart3 className="w-7 h-7 text-green-600" strokeWidth={1.5} />
+            <div className="p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="flex items-start gap-6">
+                <div className="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <BarChart3 className="w-9 h-9 text-green-600" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Operational Reporting</h3>
-                  <p className="text-gray-600">Real-time dashboards and comprehensive analytics</p>
+                  <h3 className="text-4xl font-semibold text-gray-900 mb-3">Operational Reporting</h3>
+                  <p className="text-lg text-gray-600">Real-time dashboards and comprehensive analytics</p>
                 </div>
               </div>
             </div>
 
             {/* Integrations */}
-            <div className="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Link className="w-7 h-7 text-orange-600" strokeWidth={1.5} />
+            <div className="p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="flex items-start gap-6">
+                <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Link className="w-9 h-9 text-orange-600" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Smart Integrations</h3>
-                  <p className="text-gray-600">Seamless connectivity with inventory and sales forecast systems</p>
+                  <h3 className="text-4xl font-semibold text-gray-900 mb-3">Smart Integrations</h3>
+                  <p className="text-lg text-gray-600">Seamless connectivity with inventory and sales forecast systems</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Platform Features */}
-          <div className="p-8 bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl shadow-sm border border-red-200">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                <Grid3x3 className="w-7 h-7 text-red-600" strokeWidth={1.5} />
+          <div className="p-10 bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl shadow-sm border border-red-200">
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Grid3x3 className="w-9 h-9 text-red-600" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-2xl font-semibold text-gray-900 mb-3">Unified Platform</h3>
-                <p className="text-gray-600 mb-4">
+                <h3 className="text-4xl font-semibold text-gray-900 mb-4">Unified Platform</h3>
+                <p className="text-lg text-gray-600 mb-5">
                   Single centralized application with SSO authentication
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-white text-red-700 rounded-full text-sm font-medium">Backtraq</span>
-                  <span className="px-3 py-1 bg-white text-red-700 rounded-full text-sm font-medium">PPC Core</span>
-                  <span className="px-3 py-1 bg-white text-red-700 rounded-full text-sm font-medium">ODP</span>
-                  <span className="px-3 py-1 bg-white text-red-700 rounded-full text-sm font-medium">Module Switcher</span>
+                <div className="flex flex-wrap gap-3">
+                  <span className="px-4 py-2 bg-white text-red-700 rounded-full text-base font-medium">Backtraq</span>
+                  <span className="px-4 py-2 bg-white text-red-700 rounded-full text-base font-medium">PPC Core</span>
+                  <span className="px-4 py-2 bg-white text-red-700 rounded-full text-base font-medium">ODP</span>
+                  <span className="px-4 py-2 bg-white text-red-700 rounded-full text-base font-medium">Module Switcher</span>
                 </div>
               </div>
             </div>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowLeft, HelpCircle, Image as ImageIcon, Package, DollarSign, TrendingUp, TrendingDown, AlertCircle, CheckCircle, ShoppingCart, Truck } from 'lucide-react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 import Sidebar from './Sidebar';
-import Header from './Header';
+import PageLayout from './PageLayout';
 
 const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse, productId }) => {
   const [activeTab, setActiveTab] = useState('summary');
@@ -71,6 +72,38 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
   const porDiff = porMaxThreshold - porPercent;
   const priceIncreaseOpportunity = marginDiff >= 2 ? 5 : 0;
 
+  // Generate price history data for last 30 days
+  const generatePriceHistory = () => {
+    const data = [];
+    const today = new Date();
+    const startPrice = 1150.00;
+    
+    for (let i = 29; i >= 0; i--) {
+      const date = new Date(today);
+      date.setDate(date.getDate() - i);
+      
+      // Create realistic price fluctuations
+      let price;
+      if (i >= 20) {
+        price = startPrice + (Math.random() * 20 - 10);
+      } else if (i >= 10) {
+        price = 1160 + (Math.random() * 30 - 15);
+      } else {
+        price = 1190 + (Math.random() * 20 - 10);
+      }
+      
+      data.push({
+        date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        price: parseFloat(price.toFixed(2)),
+        fullDate: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      });
+    }
+    
+    return data;
+  };
+
+  const priceHistoryData = generatePriceHistory();
+
   const tabs = [
     { id: 'summary', label: 'Summary' },
     { id: 'overview', label: 'Overview' },
@@ -89,29 +122,26 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
       />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-
-        <main className="flex-1 overflow-y-auto bg-gray-50">
-          <div className="max-w-[1600px] mx-auto p-6">
-            {/* Back Link */}
+        <PageLayout maxWidth="[1600px]" customPadding="pt-4 px-8 pb-8">
+          {/* Back Link */}
             <button
               onClick={() => navigateToPage('powerbot')}
-              className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 mb-4"
+              className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 mb-2"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Go back to PowerBot</span>
             </button>
 
             {/* Help Icon */}
-            <div className="flex justify-end mb-4">
+            <div className="flex justify-end mb-2">
               <button className="p-2 text-gray-400 hover:text-gray-600">
                 <HelpCircle className="w-5 h-5" />
               </button>
             </div>
 
             {/* Product Header Block */}
-            <div className="bg-gray-100 rounded-lg border border-gray-200 p-6 mb-6">
-              <h1 className="text-2xl font-bold text-gray-800 mb-2">{product.name}</h1>
+            <div className="bg-gray-100 rounded-lg border border-gray-200 p-6 mb-4">
+              <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
               <p className="text-sm text-gray-600 mb-4">Created on {product.createdDate}</p>
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -149,7 +179,7 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
             </div>
 
             {/* Navigation Tabs */}
-            <div className="border-b border-gray-200 mb-6">
+            <div className="border-b border-gray-200 mb-4">
               <div className="flex space-x-8">
                 {tabs.map((tab) => (
                   <button
@@ -169,214 +199,151 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
 
             {/* Tab Content */}
             {activeTab === 'summary' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {/* Inventory Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-blue-100 rounded-lg">
                         <Package className="w-5 h-5 text-blue-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Inventory</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Inventory</h3>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-600">Stock</span>
-                      <span className="text-lg font-bold text-gray-900">{stock}</span>
+                      <span className="text-sm text-gray-600">Stock</span>
+                      <span className="text-xl font-bold text-gray-900">{stock}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-600">Oversell</span>
-                      <span className="text-lg font-bold text-orange-600">{oversell}</span>
+                      <span className="text-sm text-gray-600">Oversell</span>
+                      <span className="text-xl font-bold text-orange-600">{oversell}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-600">Safety Stock</span>
-                      <span className="text-lg font-bold text-gray-900">{safetyStock}</span>
+                      <span className="text-sm text-gray-600">Safety Stock</span>
+                      <span className="text-xl font-bold text-gray-900">{safetyStock}</span>
                     </div>
                     <div className="pt-3 border-t border-gray-100">
                       <div className="flex justify-between items-center">
-                        <span className="text-xs font-medium text-gray-700">Available to Sell</span>
-                        <span className="text-xl font-bold text-green-600">{stock - oversell - safetyStock}</span>
+                        <span className="text-sm font-medium text-gray-700">Available to Sell</span>
+                        <span className="text-2xl font-bold text-green-600">{stock - oversell - safetyStock}</span>
                       </div>
                     </div>
                   </div>
-                  {oversell > 0 && (
-                    <div className="mt-3 flex items-start space-x-2 p-2 bg-orange-50 rounded-lg">
-                      <AlertCircle className="w-4 h-4 text-orange-600 mt-0.5" />
-                      <p className="text-xs text-orange-700">Oversell detected. Consider restocking.</p>
-                    </div>
-                  )}
                 </div>
 
                 {/* Current Selling Price Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-green-100 rounded-lg">
                         <DollarSign className="w-5 h-5 text-green-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Current Price</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Current Price</h3>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Base Price</p>
+                      <p className="text-sm text-gray-600 mb-2">Base Price</p>
                       <p className="text-3xl font-bold text-gray-900">${basePrice.toFixed(2)}</p>
                     </div>
                   </div>
-                  {priceIncreaseOpportunity > 0 && (
-                    <div className="mt-4 flex items-start space-x-2 p-3 bg-green-50 rounded-lg">
-                      <TrendingUp className="w-4 h-4 text-green-600 mt-0.5" />
-                      <div>
-                        <p className="text-xs font-medium text-green-700">Price Opportunity</p>
-                        <p className="text-xs text-green-600">Can increase price by {priceIncreaseOpportunity}% while maintaining margin goal</p>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* MSRP / Competitor Price Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-purple-100 rounded-lg">
                         <ShoppingCart className="w-5 h-5 text-purple-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">MSRP</h3>
+                      <h3 className="text-base font-semibold text-gray-800">MSRP</h3>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Competitor Price</p>
+                      <p className="text-sm text-gray-600 mb-2">Competitor Price</p>
                       <p className="text-3xl font-bold text-gray-900">${competitorPrice.toFixed(2)}</p>
                     </div>
-                    <div className="flex items-center space-x-2 text-xs text-gray-500">
+                    <div className="flex items-center space-x-2 text-sm text-gray-500">
                       <span>Last updated 6 hrs ago</span>
                     </div>
-                  </div>
-                  <div className="mt-4">
-                    {basePrice > competitorPrice ? (
-                      <div className="flex items-start space-x-2 p-3 bg-red-50 rounded-lg">
-                        <TrendingUp className="w-4 h-4 text-red-600 mt-0.5" />
-                        <div>
-                          <p className="text-xs font-medium text-red-700">Price Alert</p>
-                          <p className="text-xs text-red-600">${(basePrice - competitorPrice).toFixed(2)} above competitor</p>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-start space-x-2 p-3 bg-green-50 rounded-lg">
-                        <CheckCircle className="w-4 h-4 text-green-600 mt-0.5" />
-                        <p className="text-xs text-green-700">Competitive pricing advantage</p>
-                      </div>
-                    )}
                   </div>
                 </div>
 
                 {/* POR% Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-indigo-100 rounded-lg">
                         <TrendingUp className="w-5 h-5 text-indigo-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">POR %</h3>
+                      <h3 className="text-base font-semibold text-gray-800">POR %</h3>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div>
                       <p className="text-4xl font-bold text-gray-900">{porPercent.toFixed(1)}%</p>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-indigo-600 h-2.5 rounded-full transition-all" 
-                        style={{ width: `${(porPercent / porMaxThreshold) * 100}%` }}
-                      ></div>
-                    </div>
-                    <div className="flex justify-between text-xs text-gray-600">
+                    <div className="flex justify-between text-sm text-gray-600">
                       <span>Current</span>
                       <span>Max: {porMaxThreshold}%</span>
-                    </div>
-                  </div>
-                  <div className="mt-4 flex items-start space-x-2 p-3 bg-yellow-50 rounded-lg">
-                    <AlertCircle className="w-4 h-4 text-yellow-600 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-medium text-yellow-700">{porDiff.toFixed(1)}% below max threshold</p>
-                      <p className="text-xs text-yellow-600">Room for optimization</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Margin Goal Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-orange-100 rounded-lg">
                         <TrendingUp className="w-5 h-5 text-orange-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Margin Goal</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Margin Goal</h3>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Target</p>
+                      <p className="text-sm text-gray-600 mb-2">Target</p>
                       <p className="text-4xl font-bold text-gray-900">{marginGoal.toFixed(1)}%</p>
                     </div>
-                  </div>
-                  <div className="mt-4 w-full bg-gray-200 rounded-full h-2.5">
-                    <div 
-                      className="bg-orange-600 h-2.5 rounded-full transition-all" 
-                      style={{ width: `${marginGoal}%` }}
-                    ></div>
                   </div>
                 </div>
 
                 {/* Current Margin Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-green-100 rounded-lg">
                         <CheckCircle className="w-5 h-5 text-green-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Current Margin</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Current Margin</h3>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div>
                       <p className="text-4xl font-bold text-green-600">{currentMargin.toFixed(1)}%</p>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-green-600 h-2.5 rounded-full transition-all" 
-                        style={{ width: `${currentMargin}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                  <div className="mt-4 flex items-start space-x-2 p-3 bg-green-50 rounded-lg">
-                    <CheckCircle className="w-4 h-4 text-green-600 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-medium text-green-700">{marginDiff.toFixed(1)}% above goal</p>
-                      <p className="text-xs text-green-600">Margin is within target range</p>
-                    </div>
                   </div>
                 </div>
 
                 {/* Warranty Price Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-cyan-100 rounded-lg">
                         <CheckCircle className="w-5 h-5 text-cyan-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Warranty</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Warranty</h3>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Price</p>
+                      <p className="text-sm text-gray-600 mb-2">Price</p>
                       <p className="text-2xl font-bold text-gray-900">${product.warrantyPrice.toFixed(2)}</p>
                     </div>
                     <div className="pt-2 border-t border-gray-100">
-                      <div className="flex justify-between text-xs">
+                      <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Cost</span>
                         <span className="font-semibold text-gray-900">${product.warrantyCost.toFixed(2)}</span>
                       </div>
@@ -385,26 +352,26 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
                 </div>
 
                 {/* Shipping Price Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-blue-100 rounded-lg">
                         <Truck className="w-5 h-5 text-blue-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Shipping</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Shipping</h3>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Price</p>
+                      <p className="text-sm text-gray-600 mb-2">Price</p>
                       <p className="text-2xl font-bold text-gray-900">${product.shipPrice.toFixed(2)}</p>
                     </div>
                     <div className="pt-2 border-t border-gray-100">
-                      <div className="flex justify-between text-xs">
+                      <div className="flex justify-between text-sm mb-2">
                         <span className="text-gray-600">Cost</span>
                         <span className="font-semibold text-gray-900">${product.shipCost.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between text-xs mt-1">
+                      <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Type</span>
                         <span className="font-semibold text-gray-900">{product.shipType}</span>
                       </div>
@@ -413,22 +380,22 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
                 </div>
 
                 {/* Product Cost Card */}
-                <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
+                <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
                       <div className="p-2 bg-red-100 rounded-lg">
                         <DollarSign className="w-5 h-5 text-red-600" />
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-800">Product Cost</h3>
+                      <h3 className="text-base font-semibold text-gray-800">Product Cost</h3>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-gray-600 mb-1">Cost per Unit</p>
+                      <p className="text-sm text-gray-600 mb-2">Cost per Unit</p>
                       <p className="text-3xl font-bold text-gray-900">${product.productCost.toFixed(2)}</p>
                     </div>
                     <div className="pt-2 border-t border-gray-100">
-                      <div className="flex justify-between text-xs">
+                      <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Gross Margin</span>
                         <span className="font-semibold text-green-600">${(basePrice - product.productCost).toFixed(2)}</span>
                       </div>
@@ -661,8 +628,90 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
 
             {activeTab === 'price-analysis' && (
               <div className="bg-white rounded-lg border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-800 mb-4">Price Analysis</h2>
-                <p className="text-gray-600">Price analysis content will be displayed here.</p>
+                <div className="mb-3">
+                  <h2 className="text-xl font-semibold text-gray-800 mb-1">Base Price History</h2>
+                  <p className="text-sm text-gray-600">Last 30 days price changes</p>
+                </div>
+                
+                <div className="h-[500px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={priceHistoryData}
+                      margin={{ top: 5, right: 30, left: 0, bottom: 0 }}
+                    >
+                      <defs>
+                        <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#6366f1" stopOpacity={0.15}/>
+                          <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+                      <XAxis 
+                        dataKey="date" 
+                        stroke="#9ca3af"
+                        style={{ fontSize: '12px' }}
+                        interval="preserveStartEnd"
+                        tick={{ fill: '#6b7280' }}
+                      />
+                      <YAxis 
+                        stroke="#9ca3af"
+                        style={{ fontSize: '12px' }}
+                        tick={{ fill: '#6b7280' }}
+                        tickFormatter={(value) => `$${value}`}
+                        domain={['dataMin - 20', 'dataMax + 20']}
+                      />
+                      <Tooltip 
+                        contentStyle={{
+                          backgroundColor: '#fff',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          padding: '12px',
+                          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                        }}
+                        labelStyle={{ color: '#374151', fontWeight: '600', marginBottom: '4px' }}
+                        formatter={(value) => [`$${value.toFixed(2)}`, 'Price']}
+                        labelFormatter={(label, payload) => {
+                          if (payload && payload[0]) {
+                            return payload[0].payload.fullDate;
+                          }
+                          return label;
+                        }}
+                      />
+                      <Area 
+                        type="monotone" 
+                        dataKey="price" 
+                        stroke="#6366f1" 
+                        strokeWidth={2.5}
+                        fill="url(#colorPrice)"
+                        animationDuration={1000}
+                        dot={false}
+                        activeDot={{ r: 6, fill: '#6366f1', strokeWidth: 2, stroke: '#fff' }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Price Statistics */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
+                  <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-100">
+                    <p className="text-xs font-medium text-gray-600 mb-1">Current Price</p>
+                    <p className="text-2xl font-bold text-gray-900">${basePrice.toFixed(2)}</p>
+                  </div>
+                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-4 border border-green-100">
+                    <p className="text-xs font-medium text-gray-600 mb-1">Highest (30d)</p>
+                    <p className="text-2xl font-bold text-gray-900">${Math.max(...priceHistoryData.map(d => d.price)).toFixed(2)}</p>
+                  </div>
+                  <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-lg p-4 border border-orange-100">
+                    <p className="text-xs font-medium text-gray-600 mb-1">Lowest (30d)</p>
+                    <p className="text-2xl font-bold text-gray-900">${Math.min(...priceHistoryData.map(d => d.price)).toFixed(2)}</p>
+                  </div>
+                  <div className="bg-gradient-to-br from-purple-50 to-violet-50 rounded-lg p-4 border border-purple-100">
+                    <p className="text-xs font-medium text-gray-600 mb-1">Average (30d)</p>
+                    <p className="text-2xl font-bold text-gray-900">
+                      ${(priceHistoryData.reduce((sum, d) => sum + d.price, 0) / priceHistoryData.length).toFixed(2)}
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -679,8 +728,7 @@ const ProductDetails = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
                 <p className="text-gray-600">Inventory trend content will be displayed here.</p>
               </div>
             )}
-          </div>
-        </main>
+        </PageLayout>
       </div>
     </div>
   );

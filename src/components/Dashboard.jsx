@@ -1,11 +1,18 @@
 import React from 'react';
 import { Package, TrendingUp, ShoppingCart, DollarSign, BarChart3, Layers } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
+import PageLayout from './PageLayout';
 
 const Dashboard = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
 
   const stats = [
+    { 
+      title: 'Categories', 
+      value: '550', 
+      change: '10 updated last month',
+      icon: Layers,
+      color: 'bg-pink-500'
+    },
     { 
       title: 'Products', 
       value: '80,213', 
@@ -21,32 +28,25 @@ const Dashboard = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse })
       color: 'bg-green-500'
     },
     { 
-      title: 'Total Sales', 
-      value: '$45,231.89', 
-      change: '+19% from last month',
-      icon: ShoppingCart,
-      color: 'bg-purple-500'
-    },
-    { 
-      title: 'Total Revenue', 
+      title: 'Revenue', 
       value: '$125,450.32', 
       change: '+20.1% from last month',
       icon: DollarSign,
       color: 'bg-orange-500'
     },
     { 
-      title: 'Demand', 
+      title: 'Orders', 
       value: '+12,234', 
       change: '+8.2% from last week',
       icon: TrendingUp,
       color: 'bg-indigo-500'
     },
     { 
-      title: 'Growth', 
-      value: '+573', 
-      change: '+201 since last hour',
-      icon: BarChart3,
-      color: 'bg-pink-500'
+      title: 'Total Sales', 
+      value: '$45,231.89', 
+      change: '+19% from last month',
+      icon: ShoppingCart,
+      color: 'bg-purple-500'
     }
   ];
 
@@ -89,25 +89,19 @@ const Dashboard = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse })
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header showSearch={true} />
-
-        {/* Dashboard Content */}
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto">
-            {/* Welcome Section */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-2">Welcome back, Vignesh</h2>
-              <p className="text-gray-600">Here's what's happening with your store today.</p>
-            </div>
-
-            {/* Stats Grid - 2x3 Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 max-w-5xl">
+        <PageLayout 
+          title="Welcome back, Vignesh"
+          subtitle="Here's what's happening with your store today."
+          customPadding="px-6 pb-6 pt-[100px]"
+        >
+          {/* Stats Grid - 3x3 Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
                 return (
                   <div key={index} className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm font-medium text-gray-600">{stat.title}</span>
+                      <span className="text-base font-semibold text-gray-700">{stat.title}</span>
                       <div className={`${stat.color} p-2 rounded-lg`}>
                         <Icon className="w-5 h-5 text-white" />
                       </div>
@@ -159,8 +153,7 @@ const Dashboard = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse })
                 </div>
               </div>
             </div>
-          </div>
-        </main>
+        </PageLayout>
       </div>
     </div>
   );

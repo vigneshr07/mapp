@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Grid as GridIcon } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
 import ProductTable from './ProductTable';
+import PageLayout from './PageLayout';
 
 const AllProductsMIRAKL = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -157,20 +157,12 @@ const AllProductsMIRAKL = ({ navigateToPage, currentPage, isCollapsed, toggleCol
       />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header showSearch={false} />
-
-        <main className="flex-1 overflow-y-auto">
-          <div className="max-w-7xl mx-auto p-6">
-            {/* Header */}
-            <div className="mb-6">
-              <div className="flex items-center space-x-3 mb-2">
-                <GridIcon className="w-8 h-8 text-blue-600" />
-                <h1 className="text-2xl font-semibold text-gray-800">MIRAKL - All Products</h1>
-              </div>
-              <p className="text-gray-600">Manage and view all products in the MIRAKL marketplace</p>
-            </div>
-
-            {/* Search and Filters */}
+        <PageLayout 
+          title="MIRAKL - All Products"
+          subtitle="Manage and view all products in the MIRAKL marketplace"
+          icon={GridIcon}
+        >
+          {/* Search and Filters */}
             <div className="bg-white rounded-xl border border-gray-200 p-4 mb-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="md:col-span-2">
@@ -221,13 +213,12 @@ const AllProductsMIRAKL = ({ navigateToPage, currentPage, isCollapsed, toggleCol
               </p>
             </div>
 
-            {/* Product Table */}
-            <ProductTable 
-              products={filteredProducts}
-              onViewProduct={handleViewProduct}
-            />
-          </div>
-        </main>
+          {/* Product Table */}
+          <ProductTable 
+            products={filteredProducts}
+            onViewProduct={handleViewProduct}
+          />
+        </PageLayout>
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Search, ChevronDown, ChevronRight, Download, Info } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
 import MasterTaxonomyV2 from './MasterTaxonomyV2';
 import MasterTaxonomyV3 from './MasterTaxonomyV3';
+import PageLayout from './PageLayout';
 
 const MasterTaxonomy = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   // Determine which view to show based on currentPage
@@ -374,11 +374,11 @@ const MasterTaxonomy = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
                 <span className="font-semibold text-gray-800">{item.name}</span>
               </button>
             </td>
-            <td className="px-6 py-3 text-gray-600"></td>
-            <td className="px-6 py-3 text-gray-600"></td>
-            <td className="px-6 py-3 text-gray-600"></td>
-            <td className="px-6 py-3 text-gray-600"></td>
-            <td className="px-6 py-3 text-gray-600"></td>
+            <td className="px-6 py-3"></td>
+            <td className="px-6 py-3"></td>
+            <td className="px-6 py-3"></td>
+            <td className="px-6 py-3"></td>
+            <td className="px-6 py-3"></td>
           </tr>
           {isExpanded && item.children && item.children.map((child) => renderRow(child, level + 1))}
         </React.Fragment>
@@ -418,24 +418,16 @@ const MasterTaxonomy = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-
-        {/* Page Content */}
-        <main className="flex-1 overflow-y-auto bg-gray-50">
-          <div className="max-w-7xl mx-auto p-6">
-            {/* Page Title and Tabs */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-2">
-                  <h2 className="text-2xl font-semibold text-gray-800">Master Taxonomy</h2>
-                  <button className="text-gray-400 hover:text-gray-600">
-                    <Info className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-              
-              {/* Version Tabs */}
-              <div className="flex space-x-2 border-b border-gray-200">
+        <PageLayout 
+          title="Master Taxonomy"
+          maxWidth="[1500px]"
+          actions={
+            <button className="text-gray-400 hover:text-gray-600">
+              <Info className="w-4 h-4" />
+            </button>
+          }
+          titleActions={
+            <div className="flex space-x-2 border-b border-gray-200">
                 <button
                   onClick={() => {
                     setActiveView('v1');
@@ -476,9 +468,9 @@ const MasterTaxonomy = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
                   Version 3
                 </button>
               </div>
-            </div>
-
-            {/* Render appropriate view based on activeView */}
+          }
+        >
+          {/* Render appropriate view based on activeView */}
             {activeView === 'v2' && (
               <MasterTaxonomyV2 
                 navigateToPage={navigateToPage} 
@@ -621,8 +613,7 @@ const MasterTaxonomy = ({ navigateToPage, currentPage, isCollapsed, toggleCollap
             </div>
               </>
             )}
-          </div>
-        </main>
+        </PageLayout>
       </div>
     </div>
   );

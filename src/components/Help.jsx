@@ -5,10 +5,18 @@ import BusinessImpactSlide from './help/BusinessImpactSlide';
 import SolutionSlide from './help/SolutionSlide';
 import ScopeSlide from './help/ScopeSlide';
 import GoalsSlide from './help/GoalsSlide';
+import Sidebar from './Sidebar';
 
-const Help = () => {
+const Help = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const totalSlides = 5;
+
+  // Ensure sidebar is collapsed when Help page loads
+  useEffect(() => {
+    if (!isCollapsed) {
+      toggleCollapse();
+    }
+  }, []); // Run only on mount
 
   const slides = [
     <ProblemSlide key="problem" currentSlide={currentSlide} />,
@@ -49,11 +57,21 @@ const Help = () => {
   };
 
   return (
-    <div className="relative h-screen overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
-      {/* Slides */}
-      <div className="h-full">
-        {slides[currentSlide]}
-      </div>
+    <div className="flex h-screen overflow-hidden">
+      {/* Sidebar */}
+      <Sidebar 
+        navigateToPage={navigateToPage}
+        currentPage={currentPage}
+        isCollapsed={isCollapsed}
+        toggleCollapse={toggleCollapse}
+      />
+      
+      {/* Main Content Area */}
+      <div className="relative flex-1 h-screen overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
+        {/* Slides */}
+        <div className="h-full">
+          {slides[currentSlide]}
+        </div>
 
       {/* Navigation Arrows */}
       <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-4">
@@ -100,9 +118,10 @@ const Help = () => {
         </button>
       </div>
 
-      {/* Keyboard hint */}
-      <div className="fixed top-8 right-8 text-sm text-gray-500 bg-white px-4 py-2 rounded-lg shadow-sm">
-        Use ← → arrow keys to navigate
+        {/* Keyboard hint */}
+        <div className="fixed top-8 right-8 text-sm text-gray-500 bg-white px-4 py-2 rounded-lg shadow-sm">
+          Use ← → arrow keys to navigate
+        </div>
       </div>
     </div>
   );

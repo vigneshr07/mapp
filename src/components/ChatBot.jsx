@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, Sparkles, SlidersHorizontal } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
 import ProductTable from './ProductTable';
+import PageLayout from './PageLayout';
 
 const ChatBot = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [view, setView] = useState('initial'); // 'initial' | 'results'
@@ -111,10 +111,12 @@ const ChatBot = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
   const [filteredProducts, setFilteredProducts] = useState(allProducts);
 
   const suggestions = [
-    "Show me laptops under $1500",
-    "Find tablets with stock available",
-    "Search for Apple products",
-    "Show all computers in stock",
+    "List of products that had a base price change in the last 24 hours",
+    "Products unapproved due to pricing reasons - Margin difference high",
+    "Products went Out of Stock last 6 hours",
+    "Products which have POR% less than 35% but have reached the Margin Goal for the Category",
+    "Show products with multiple orders in the last week",
+    "Products which have low inventory (less than 10)",
   ];
 
   useEffect(() => {
@@ -168,7 +170,9 @@ const ChatBot = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
     };
 
     setMessages([userMessage, assistantMessage]);
-    setSearchQuery(query.trim());
+    // Don't set searchQuery to avoid filtering out all products
+    // setSearchQuery(query.trim());
+    setSearchQuery(''); // Keep empty to show all products
     setView('results');
     setInput('');
   };
@@ -204,30 +208,28 @@ const ChatBot = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
         />
 
         <div className="flex-1 flex flex-col overflow-hidden">
-          <Header />
-
-          <main className="flex-1 flex flex-col items-center justify-center px-6 pb-32 bg-gray-50">
-            <div className="max-w-3xl w-full space-y-8">
+          <main className="flex-1 flex flex-col items-center justify-center px-6 pb-32 pt-[100px] bg-gray-50">
+            <div className="max-w-6xl w-full space-y-8">
               {/* Welcome Section */}
               <div className="text-center space-y-4">
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 mb-4 shadow-lg">
                   <Sparkles className="w-10 h-10 text-white" />
                 </div>
-                <h2 className="text-3xl font-bold text-gray-800">How can I help you today?</h2>
+                <h2 className="text-5xl font-bold text-gray-800">How can I help you today?</h2>
                 <p className="text-lg text-gray-600">
                   Search for products, check inventory, or get product details
                 </p>
               </div>
 
               {/* Suggestion Chips */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {suggestions.map((suggestion, index) => (
                   <button
                     key={index}
                     onClick={() => handleSuggestionClick(suggestion)}
-                    className="p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all group"
+                    className="p-8 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all group"
                   >
-                    <p className="text-gray-700 group-hover:text-blue-700 font-medium">{suggestion}</p>
+                    <p className="text-lg text-gray-700 group-hover:text-blue-700 font-semibold leading-relaxed">{suggestion}</p>
                   </button>
                 ))}
               </div>
@@ -275,10 +277,8 @@ const ChatBot = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
       />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-
         {/* Chat Messages & Results */}
-        <div className="flex-1 overflow-y-auto px-6 py-8 bg-gray-50">
+        <div className="flex-1 overflow-y-auto px-6 pb-8 pt-[100px] bg-gray-50">
           <div className="max-w-6xl mx-auto space-y-6">
             {/* Chat Messages */}
             {messages.map((message, index) => (

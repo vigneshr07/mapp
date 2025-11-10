@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Search, ChevronDown, ChevronRight, Download, Info, Minus, Plus } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
 
 const MasterTaxonomyV2 = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse, isSubPage = false }) => {
   const [expandedCategories, setExpandedCategories] = useState({
@@ -561,12 +560,10 @@ const categories = [
       />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-
-        <main className="flex-1 overflow-y-auto bg-gray-50">
+        <main className="flex-1 overflow-y-auto bg-gray-50 pt-[100px]">
           <div className="max-w-7xl mx-auto p-6">
             <div className="mb-6 flex items-center space-x-2">
-              <h2 className="text-2xl font-semibold text-gray-800">Master Taxonomy V2 - Nested Tables</h2>
+              <h2 className="text-3xl font-semibold text-gray-800">Master Taxonomy V2 - Nested Tables</h2>
               <button className="text-gray-400 hover:text-gray-600">
                 <Info className="w-4 h-4" />
               </button>

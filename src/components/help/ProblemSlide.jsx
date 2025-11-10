@@ -18,50 +18,50 @@ const ProblemSlide = ({ currentSlide }) => {
         </div>
 
         {/* Title */}
-        <h1 className="text-6xl font-bold text-gray-900 mb-24">Problem</h1>
+        <h1 className="text-6xl font-bold text-gray-900 mb-12">Problem</h1>
 
         {/* Problem grid */}
-        <div className="grid grid-cols-2 gap-x-16 gap-y-20">
+        <div className="grid grid-cols-2 gap-x-12 gap-y-12">
           {/* Problem 1 */}
-          <div className="space-y-4 p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-            <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
-              <FileSpreadsheet className="w-7 h-7 text-orange-600" strokeWidth={1.5} />
+          <div className="space-y-6 p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center">
+              <FileSpreadsheet className="w-9 h-9 text-orange-600" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-semibold text-gray-900">Manual Repetitive Tasks</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <h3 className="text-4xl font-semibold text-gray-900">Manual Repetitive Tasks</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               Pricing forecasts rely on Excel spreadsheets and manual ticket creation every 3-6 months
             </p>
           </div>
 
           {/* Problem 2 */}
-          <div className="space-y-4 p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-            <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-              <Database className="w-7 h-7 text-purple-600" strokeWidth={1.5} />
+          <div className="space-y-6 p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center">
+              <Database className="w-9 h-9 text-purple-600" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-semibold text-gray-900">Fragmented Systems</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <h3 className="text-4xl font-semibold text-gray-900">Fragmented Systems</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               Data scattered across Excel, Tableau, and duplicate documents with no single source of truth
             </p>
           </div>
 
           {/* Problem 3 */}
-          <div className="space-y-4 p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <EyeOff className="w-7 h-7 text-blue-600" strokeWidth={1.5} />
+          <div className="space-y-6 p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center">
+              <EyeOff className="w-9 h-9 text-blue-600" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-semibold text-gray-900">Limited Visibility</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <h3 className="text-4xl font-semibold text-gray-900">Limited Visibility</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               No audit trail or transparency into actions across teams and members
             </p>
           </div>
 
           {/* Problem 4 */}
-          <div className="space-y-4 p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <Wrench className="w-7 h-7 text-green-600" strokeWidth={1.5} />
+          <div className="space-y-6 p-10 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center">
+              <Wrench className="w-9 h-9 text-green-600" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-semibold text-gray-900">Tech Dependency</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <h3 className="text-4xl font-semibold text-gray-900">Tech Dependency</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               Simple operational tasks require technical support instead of intuitive self-service
             </p>
           </div>
