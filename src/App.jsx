@@ -9,6 +9,7 @@ import ChatBot from './components/ChatBot';
 import ProductDetails from './components/ProductDetails';
 import AllProductsCORE from './components/AllProductsCORE';
 import AllProductsMIRAKL from './components/AllProductsMIRAKL';
+import Help from './components/Help';
 import './index.css';
 
 function App() {
@@ -61,6 +62,10 @@ function App() {
 
   if (currentPage === 'product-details') {
     return <ProductDetails {...commonProps} />;
+  }
+
+  if (currentPage === 'help') {
+    return <Help />;
   }
 
   return <Dashboard {...commonProps} />;

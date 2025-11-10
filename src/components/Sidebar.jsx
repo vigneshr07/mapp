@@ -226,10 +226,17 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
       <div className="p-3 border-t border-zinc-800">
         {!isCollapsed && (
           <>
-            <a href="#" className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-300 hover:bg-zinc-800 rounded-lg transition-colors">
+            <button 
+              onClick={() => navigateToPage('help')}
+              className={`flex items-center space-x-2 w-full px-3 py-2 text-sm rounded-lg transition-colors ${
+                currentPage === 'help' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'text-gray-300 hover:bg-zinc-800'
+              }`}
+            >
               <span className="w-4 h-4 flex items-center justify-center text-base">?</span>
               <span>Help</span>
-            </a>
+            </button>
             <div className="mt-2 flex items-center space-x-3 px-3 py-2 hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer">
               <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-medium text-xs">
                 VR
@@ -242,11 +249,23 @@ const Sidebar = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) =
           </>
         )}
         {isCollapsed && (
-          <div className="flex justify-center">
-            <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-medium text-xs">
-              VR
+          <>
+            <button 
+              onClick={() => navigateToPage('help')}
+              className={`flex items-center justify-center w-full px-3 py-2 rounded-lg mb-2 transition-colors ${
+                currentPage === 'help' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'text-gray-300 hover:bg-zinc-800'
+              }`}
+            >
+              <span className="text-base">?</span>
+            </button>
+            <div className="flex justify-center">
+              <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-medium text-xs">
+                VR
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>
