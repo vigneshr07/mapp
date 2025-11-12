@@ -104,4 +104,3 @@ const ScopeSlide = ({ currentSlide }) => {
 };
 
 export default ScopeSlide;
-

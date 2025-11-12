@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Search, ChevronDown, ChevronRight, Download, Info } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
+import PageLayout from './PageLayout';
 
 const POR = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [expandedCategories, setExpandedCategories] = useState({
@@ -141,20 +141,15 @@ const POR = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-
-        {/* Page Content */}
-        <main className="flex-1 overflow-y-auto bg-gray-50">
-          <div className="max-w-7xl mx-auto p-6">
-            {/* Page Title */}
-            <div className="mb-6 flex items-center space-x-2">
-              <h2 className="text-2xl font-semibold text-gray-800">Percent Over Retail - POR%</h2>
-              <button className="text-gray-400 hover:text-gray-600">
-                <Info className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Search and Export Bar */}
+        <PageLayout 
+          title="Percent Over Retail - POR%"
+          actions={
+            <button className="text-gray-400 hover:text-gray-600">
+              <Info className="w-4 h-4" />
+            </button>
+          }
+        >
+          {/* Search and Export Bar */}
             <div className="bg-white rounded-lg border border-gray-200 p-4 mb-4">
               <div className="flex items-center space-x-4">
                 <div className="flex-1 relative">
@@ -276,8 +271,7 @@ const POR = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
                 </table>
               </div>
             </div>
-          </div>
-        </main>
+        </PageLayout>
       </div>
     </div>
   );

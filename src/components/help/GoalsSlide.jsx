@@ -114,4 +114,3 @@ const GoalsSlide = ({ currentSlide }) => {
 };
 
 export default GoalsSlide;
-
