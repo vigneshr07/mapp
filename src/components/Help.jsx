@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import ProblemSlide from './help/ProblemSlide';
-import BusinessImpactSlide from './help/BusinessImpactSlide';
-import SolutionSlide from './help/SolutionSlide';
+import ExecutiveSummarySlide from './help/ExecutiveSummarySlide';
+import ManualTasksSlide from './help/ManualTasksSlide';
+import DCSGoalsSlide from './help/DCSGoalsSlide';
+import TechDependencySlide from './help/TechDependencySlide';
+import NoVisibilitySlide from './help/NoVisibilitySlide';
+import FragmentedSystemsSlide from './help/FragmentedSystemsSlide';
 import ScopeSlide from './help/ScopeSlide';
 import GoalsSlide from './help/GoalsSlide';
 import Sidebar from './Sidebar';
 
 const Help = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 5;
+  const totalSlides = 8;
 
   // Ensure sidebar is collapsed when Help page loads
   useEffect(() => {
@@ -19,11 +22,14 @@ const Help = ({ navigateToPage, currentPage, isCollapsed, toggleCollapse }) => {
   }, []); // Run only on mount
 
   const slides = [
-    <ProblemSlide key="problem" currentSlide={currentSlide} />,
-    <BusinessImpactSlide key="impact" currentSlide={currentSlide} />,
-    <SolutionSlide key="solution" currentSlide={currentSlide} />,
+    <ManualTasksSlide key="manual-tasks" />,
+    <DCSGoalsSlide key="dcs-goals" />,
+    <TechDependencySlide key="tech-dependency" />,
+    <NoVisibilitySlide key="no-visibility" />,
+    <FragmentedSystemsSlide key="fragmented-systems" />,
     <ScopeSlide key="scope" currentSlide={currentSlide} />,
     <GoalsSlide key="goals" currentSlide={currentSlide} />,
+    <ExecutiveSummarySlide key="executive-summary" currentSlide={currentSlide} />,
   ];
 
   // Handle keyboard navigation

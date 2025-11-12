@@ -32,7 +32,7 @@ const ScopeSlide = ({ currentSlide }) => {
                 </div>
                 <div>
                   <h3 className="text-4xl font-semibold text-gray-900 mb-3">PowerBot</h3>
-                  <p className="text-lg text-gray-600">Intuitive NLP bot for natural language queries and commands</p>
+                  <p className="text-2xl text-gray-600">Intuitive NLP bot for natural language queries and commands</p>
                 </div>
               </div>
             </div>
@@ -45,7 +45,7 @@ const ScopeSlide = ({ currentSlide }) => {
                 </div>
                 <div>
                   <h3 className="text-4xl font-semibold text-gray-900 mb-3">Pricing Engine</h3>
-                  <p className="text-lg text-gray-600">Advanced pricing analysis with built-in rules engine</p>
+                  <p className="text-2xl text-gray-600">Advanced pricing analysis with built-in rules engine</p>
                 </div>
               </div>
             </div>
@@ -58,7 +58,7 @@ const ScopeSlide = ({ currentSlide }) => {
                 </div>
                 <div>
                   <h3 className="text-4xl font-semibold text-gray-900 mb-3">Operational Reporting</h3>
-                  <p className="text-lg text-gray-600">Real-time dashboards and comprehensive analytics</p>
+                  <p className="text-2xl text-gray-600">Real-time dashboards and comprehensive analytics</p>
                 </div>
               </div>
             </div>
@@ -71,7 +71,7 @@ const ScopeSlide = ({ currentSlide }) => {
                 </div>
                 <div>
                   <h3 className="text-4xl font-semibold text-gray-900 mb-3">Smart Integrations</h3>
-                  <p className="text-lg text-gray-600">Seamless connectivity with inventory and sales forecast systems</p>
+                  <p className="text-2xl text-gray-600">Seamless connectivity with inventory and sales forecast systems</p>
                 </div>
               </div>
             </div>
@@ -85,7 +85,7 @@ const ScopeSlide = ({ currentSlide }) => {
               </div>
               <div>
                 <h3 className="text-4xl font-semibold text-gray-900 mb-4">Unified Platform</h3>
-                <p className="text-lg text-gray-600 mb-5">
+                <p className="text-2xl text-gray-600 mb-5">
                   Single centralized application with SSO authentication
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -104,4 +104,3 @@ const ScopeSlide = ({ currentSlide }) => {
 };
 
 export default ScopeSlide;
-
